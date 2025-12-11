@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:gestari_client/auth/pages/login.dart';
+import 'package:gestari_client/features/auth/presentation/screens/login_screen.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -12,7 +12,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF2A93D5)),
         fontFamily: 'DMSans',
       ),
-      home: const LoginPage(),
+      home: LoginScreen(),
     );
   }
 }

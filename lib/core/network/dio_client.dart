@@ -14,6 +14,7 @@ class DioClient {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
         },
+        responseType: ResponseType.json,
       ),
     );
 

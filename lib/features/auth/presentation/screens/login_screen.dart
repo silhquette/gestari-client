@@ -1,13 +1,32 @@
-import 'package:gestari_client/shared/widgets/custom-text-field.dart';
-import 'package:gestari_client/shared/widgets/gradient-button.dart';
 import 'package:flutter/material.dart';
-import 'package:gestari_client/auth/clipper/curved-bottom-clipper.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gestari_client/features/auth/presentation/providers/auth_provider.dart';
+import 'package:gestari_client/features/auth/presentation/widgets/curved-bottom-clipper.dart';
+import 'package:gestari_client/features/auth/presentation/widgets/login_form.dart';
 
-class LoginPage extends StatelessWidget {
-  const LoginPage({super.key});
+class LoginScreen extends ConsumerWidget {
+  LoginScreen({super.key});
+
+  final usernameController = TextEditingController();
+  final passwordController = TextEditingController();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    
+    ref.listen(authProvider, (previous, next) {
+      if (next.isSuccess == true) {
+        // Handle successful login, e.g., navigate to home screen
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Login successful!')),
+        );
+      } else if (next.isSuccess == false && next.error != null) {
+        // Show error message
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(next.error!)),
+        );
+      }
+    });
+
     return Scaffold(
       // Dismiss keyboard when tapping outside input fields
       body: GestureDetector(
@@ -45,7 +64,10 @@ class LoginPage extends StatelessWidget {
                         'assets/images/login-min.png',
                         height: 308.5,
                       ),
-                      loginForm(),
+                      LoginForm(
+                        usernameController: usernameController,
+                        passwordController: passwordController,
+                      ),
                     ],
                   ),
                 ),
@@ -76,39 +98,6 @@ class LoginPage extends StatelessWidget {
             child: Padding(
           padding: EdgeInsets.only(bottom: 50),
         )),
-      ),
-    );
-  }
-
-  Widget loginForm() {
-    return Container(
-      margin: const EdgeInsets.only(top: 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const CustomTextField(
-            label: 'Username',
-            hintText: 'Masukkan username',
-            keyboardType: TextInputType.text,
-          ),
-          const SizedBox(height: 24),
-          const CustomTextField(
-            label: 'Kata Sandi',
-            hintText: 'Masukkan kata sandi',
-            obscureText: true,
-            enableObscureToggle: true,
-          ),
-          const SizedBox(height: 24),
-          Container(
-            margin: const EdgeInsets.only(top: 8),
-            child: GradientButton(
-              label: 'Masuk',
-              onPressed: () {},
-              height: 48,
-              borderRadius: BorderRadius.circular(18),
-            ),
-          ),
-        ],
       ),
     );
   }
