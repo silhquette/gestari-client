@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gestari_client/features/auth/presentation/providers/auth_provider.dart';
 import 'package:gestari_client/features/auth/presentation/widgets/curved-bottom-clipper.dart';
 import 'package:gestari_client/features/auth/presentation/widgets/login_form.dart';
+import 'package:gestari_client/features/home/presentation/screens/home_screen.dart';
 
 class LoginScreen extends ConsumerWidget {
   LoginScreen({super.key});
@@ -13,17 +14,19 @@ class LoginScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     
-    ref.listen(authProvider, (previous, next) {
-      if (next.isSuccess == true) {
-        // Handle successful login, e.g., navigate to home screen
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Login successful!')),
-        );
-      } else if (next.isSuccess == false && next.error != null) {
-        // Show error message
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(next.error!)),
-        );
+    ref.listen<AuthState>(authProvider, (AuthState? previous, AuthState next) {
+      // Ignore the initial call and only react when a login attempt finishes
+      if (previous == null) return;
+
+      // React when loading -> not loading transition occurs (i.e. request finished)
+      if (previous.isLoading && !next.isLoading) {
+        if (next.isSuccess == true) {
+          Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const HomeScreen()));
+        } else if (next.isSuccess == false && next.error != null) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(next.error!)),
+          );
+        }
       }
     });
 

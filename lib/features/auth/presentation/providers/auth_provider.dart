@@ -45,6 +45,10 @@ class AuthNotifier extends StateNotifier<AuthState> {
       state = state.copyWith(isLoading: false, error: e.toString(), isSuccess: false);
     }
   }
+
+  void resetState() {
+    state = state.copyWith(error: null, isSuccess: null);
+  }
 }
 
 /// == Provider ==

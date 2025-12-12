@@ -24,6 +24,11 @@ class LoginForm extends ConsumerWidget {
             hintText: 'Masukkan username',
             keyboardType: TextInputType.text,
             controller: usernameController,
+            onChanged: (value) {
+              if (authState.error != null) {
+                ref.read(authProvider.notifier).resetState();
+              }
+            },
           ),
           const SizedBox(height: 24),
           CustomTextField(
@@ -32,6 +37,11 @@ class LoginForm extends ConsumerWidget {
             obscureText: true,
             enableObscureToggle: true,
             controller: passwordController,
+            onChanged: (value) {
+              if (authState.error != null) {
+                ref.read(authProvider.notifier).resetState();
+              }
+            },
           ),
           const SizedBox(height: 24),
           Container(
@@ -39,6 +49,7 @@ class LoginForm extends ConsumerWidget {
             child: GradientButton(
               label: authState.isLoading ? 'Memuat...' : 'Masuk',
               onPressed: authState.isLoading ? null : () {
+                ref.read(authProvider.notifier).resetState();
                 ref.read(authProvider.notifier).login(
                   usernameController.text,
                   passwordController.text,
