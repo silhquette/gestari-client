@@ -1,3 +1,5 @@
+import 'package:gestari_client/features/home/data/models/transaction.dart';
+
 class AccountModel {
   final int number;
   final String name;
@@ -8,6 +10,7 @@ class AccountModel {
   final double currentBalance;
   final String createdAt;
   final String? updatedAt;
+  final List<TransactionModel> transactions;
 
   AccountModel({
     required this.number,
@@ -19,7 +22,8 @@ class AccountModel {
     required this.createdAt,
     this.updatedAt,
     required this.currentBalance,
-  });
+    List<TransactionModel>? transactions,
+  }) : transactions = transactions ?? [];
 
   factory AccountModel.fromJson(Map<String, dynamic> json) {
     return AccountModel(
@@ -32,6 +36,11 @@ class AccountModel {
       currentBalance: json['current_balance'] is String ? double.parse(json['current_balance']) : json['current_balance'] ?? 0.00,
       createdAt: json['created_at'],
       updatedAt: json['updated_at'],
+      transactions: json['transactions'] != null
+        ? (json['transactions'] as List)
+          .map((x) => TransactionModel.fromJson(Map<String, dynamic>.from(x)))
+          .toList()
+        : [],
     );
   }
 
@@ -46,6 +55,7 @@ class AccountModel {
       'created_at': createdAt,
       'updated_at': updatedAt,
       'current_balance': currentBalance,
+      'transactions': transactions.map((transaction) => transaction.toJson()).toList(),
     };
   }
 }

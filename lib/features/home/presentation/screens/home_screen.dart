@@ -67,7 +67,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   children: [
                     headerSection(state),
                     balanceSection(state),
-                    historySection(),
+                    historySection(state),
                   ],
                 ),
               ));
@@ -141,7 +141,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
-  Widget historySection() {
+  Widget historySection(AccountState state) {
     return Expanded(
       child: Container(
         decoration: const BoxDecoration(
@@ -168,7 +168,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         overlayColor:
                             WidgetStatePropertyAll(Colors.transparent),
                         padding: WidgetStatePropertyAll(EdgeInsets.zero)),
-                    onPressed: () => print('ditekan'),
+                    onPressed: () {},
                     child: const Text(
                       'Lihat semua',
                       style: TextStyle(fontSize: 15),
@@ -181,8 +181,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   await ref.read(accountProvider.notifier).getAccount();
                 },
                 child: ListView.builder(
-                  itemCount: 20,
-                  itemBuilder: (context, index) => const TransactionHistory(),
+                  reverse: true,
+                  shrinkWrap: true,
+                  itemCount: state.account?.transactions.length ?? 0,
+                  itemBuilder: (context, index) {
+                    if (state.account == null) {
+                      return const SizedBox.shrink();
+                    } else if (state.account!.transactions.isEmpty) {
+                      return const Center(
+                        child: Text('Belum ada transaksi.'),
+                      );
+                    } else {
+                      final transaction = state.account!.transactions[index];
+                      return TransactionHistory(transaction: transaction);
+                    }
+                  },
                 ),
               ),
             ),
