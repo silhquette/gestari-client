@@ -7,6 +7,7 @@ import 'package:gestari_client/features/home/presentation/providers/account_prov
 import 'package:gestari_client/features/home/presentation/screens/setting_screen.dart';
 import 'package:gestari_client/features/home/presentation/widgets/transaction_history.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gestari_client/features/home/presentation/widgets/transaction_history_skeleton.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -114,8 +115,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   Widget balanceSection(AccountState state) {
-    final accountNumber = AccountHelper.formatFullAccountNumber(state.account?.number ?? 0);
-    final balanceText = NumericHelper.formatRupiah(state.account?.currentBalance ?? 0);
+    final accountNumber = AccountHelper.formatFullAccountNumber(state.isLoading ? 0 : state.account?.number ?? 0);
+    final balanceText = NumericHelper.formatRupiah(state.isLoading ? 0 : state.account?.currentBalance ?? 0);
     return Padding(
       padding: const EdgeInsets.only(bottom: 24, left: 24, right: 24),
       child: ListTile(
@@ -180,20 +181,44 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 onRefresh: () async {
                   await ref.read(accountProvider.notifier).getAccount();
                 },
-                child: ListView.builder(
-                  reverse: true,
-                  shrinkWrap: true,
-                  itemCount: state.account?.transactions.length ?? 0,
-                  itemBuilder: (context, index) {
-                    if (state.account == null) {
-                      return const SizedBox.shrink();
+                child: Builder(
+                  builder: (context) {
+                    if (state.isLoading) {
+                      return const TransactionHistorySkeleton();
+                    } else if (state.account == null) {
+                      return ListView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        children: const [
+                          Center(
+                            child: Padding(
+                              padding: EdgeInsets.only(top: 24),
+                              child: Text('Belum ada transaksi.'),
+                            ),
+                          ),
+                        ],
+                      );
                     } else if (state.account!.transactions.isEmpty) {
-                      return const Center(
-                        child: Text('Belum ada transaksi.'),
+                      return ListView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        children: const [
+                          Center(
+                            child: Padding(
+                              padding: EdgeInsets.only(top: 24),
+                              child: Text('Belum ada transaksi.'),
+                            ),
+                          ),
+                        ],
                       );
                     } else {
-                      final transaction = state.account!.transactions[index];
-                      return TransactionHistory(transaction: transaction);
+                      return ListView.builder(
+                        reverse: true,
+                        shrinkWrap: true,
+                        itemCount: state.account!.transactions.length,
+                        itemBuilder: (context, index) {
+                          final transaction = state.account!.transactions[index];
+                          return TransactionHistory(transaction: transaction);
+                        },
+                      );
                     }
                   },
                 ),
