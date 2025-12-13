@@ -46,6 +46,17 @@ class AuthNotifier extends StateNotifier<AuthState> {
     }
   }
 
+  Future<void> logout() async {
+    state = state.copyWith(isLoading: true, error: null);
+    
+    try {
+      await repository.logout();
+      state = state.copyWith(isLoading: false, isSuccess: true);
+    } catch (e) {
+      state = state.copyWith(isLoading: false, error: e.toString(), isSuccess: false);
+    }
+  }
+
   void resetState() {
     state = state.copyWith(error: null, isSuccess: null);
   }

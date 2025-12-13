@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gestari_client/core/utils/account_helper.dart';
 import 'package:gestari_client/core/utils/numeric_helper.dart';
 import 'package:gestari_client/features/home/presentation/providers/account_provider.dart';
+import 'package:gestari_client/features/home/presentation/screens/setting_screen.dart';
 import 'package:gestari_client/features/home/presentation/widgets/transaction_history.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -13,6 +14,19 @@ class HomeScreen extends ConsumerStatefulWidget {
 }
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
+  void showEditSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (context) {
+        return SettingScreen(context: context);
+      },
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -91,6 +105,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ),
           ],
         ),
+        const Spacer(),
+        IconButton(onPressed: () => showEditSheet(context), icon: const Icon(Icons.settings, color: Colors.white))
       ]),
     );
   }
@@ -119,10 +135,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             color: Colors.white,
           ),
         ),
-        trailing: IconButton(
-            onPressed: () {},
-            icon:
-                const Icon(Icons.visibility_off_outlined, color: Colors.white)),
       ),
     );
   }

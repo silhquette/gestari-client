@@ -16,9 +16,19 @@ class StorageHelper {
     await prefs.setString(_tokenKey, token);
   }
 
+  static Future<void> deleteToken() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_tokenKey);
+  }
+
   static Future<void> saveUser(Map<String, dynamic> userJson) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_userKey, jsonEncode(userJson));
+  }
+
+  static Future<void> deleteUser() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_userKey);
   }
 
   static Future<Map<String, dynamic>?> getUser() async {

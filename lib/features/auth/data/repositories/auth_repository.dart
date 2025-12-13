@@ -17,6 +17,14 @@ class AuthRepository {
     // Simpan data user
     await StorageHelper.saveUser(data.user.toJson());
   }
+
+  Future<void> logout() async {
+    // Hapus token
+    await StorageHelper.deleteToken();
+
+    // Hapus data user
+    await StorageHelper.deleteUser();
+  }
 }
 
 // Provider
