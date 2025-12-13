@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:gestari_client/core/utils/account_helper.dart';
+import 'package:gestari_client/core/utils/date_helper.dart';
 import 'package:gestari_client/core/utils/numeric_helper.dart';
+import 'package:gestari_client/core/utils/weton_helper.dart';
 import 'package:gestari_client/features/home/presentation/providers/account_provider.dart';
 import 'package:gestari_client/features/home/presentation/screens/setting_screen.dart';
 import 'package:gestari_client/features/home/presentation/widgets/transaction_history.dart';
@@ -95,9 +97,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   color: Colors.white,
                   height: 1.2),
             ),
-            const Text(
-              'Kamis Wage, 2 April 2024',
-              style: TextStyle(
+            Text(
+              '${WetonHelper.getWeton(DateTime.now())}, ${DateHelper.formatTanpaNamaHari(DateTime.now())}',
+              style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w400,
                 color: Colors.white54,
