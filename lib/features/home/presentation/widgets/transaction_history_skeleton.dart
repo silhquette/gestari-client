@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class TransactionHistorySkeleton extends StatelessWidget {
   final int itemCount;
 
-  const TransactionHistorySkeleton({Key? key, this.itemCount = 3}) : super(key: key);
+  const TransactionHistorySkeleton({super.key, this.itemCount = 3});
 
   Widget _buildItem(BuildContext context) {
     return Card(

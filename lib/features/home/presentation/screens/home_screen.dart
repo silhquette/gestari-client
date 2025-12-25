@@ -172,7 +172,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     onPressed: () {},
                     child: const Text(
                       'Lihat semua',
-                      style: TextStyle(fontSize: 15),
+                      style: TextStyle(
+                        fontSize: 15,
+                        color: Colors.grey
+                      ),
                     ))
               ],
             ),
