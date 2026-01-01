@@ -56,7 +56,7 @@ class TransactionHistory extends StatelessWidget {
           }
         ),
         title: Text(
-          transaction.message ?? '-',
+          transaction.message ?? (transaction.status == 'outcome' ? 'Tarik tunai' : '-'),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(

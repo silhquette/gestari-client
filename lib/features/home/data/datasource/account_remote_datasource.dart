@@ -30,6 +30,6 @@ class AccountRemoteDatasource {
 }
 
 // Provider
-final accountDatasourceProvider = Provider<AccountRemoteDatasource>((ref) {
+final accountRemoteDatasourceProvider = Provider<AccountRemoteDatasource>((ref) {
   return AccountRemoteDatasource(ref.watch(dioProvider));
 });
