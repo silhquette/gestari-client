@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gestari_client/features/auth/presentation/providers/auth_provider.dart';
 import 'package:gestari_client/features/auth/presentation/screens/login_screen.dart';
-import 'package:gestari_client/shared/widgets/gradient-button.dart';
+import 'package:gestari_client/shared/widgets/gradient_button.dart';
 
 class LogoutDialog extends ConsumerWidget {
   const LogoutDialog({super.key});

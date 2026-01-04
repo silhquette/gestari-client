@@ -7,12 +7,12 @@ class GradientButton extends StatelessWidget {
   final BorderRadius? borderRadius;
 
   const GradientButton({
-    Key? key,
+    super.key,
     required this.label,
     required this.onPressed,
     this.height = 48,
     this.borderRadius,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

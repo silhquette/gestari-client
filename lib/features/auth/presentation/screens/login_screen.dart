@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gestari_client/features/auth/presentation/providers/auth_provider.dart';
-import 'package:gestari_client/features/auth/presentation/widgets/curved-bottom-clipper.dart';
+import 'package:gestari_client/features/auth/presentation/widgets/curved_bottom_clipper.dart';
 import 'package:gestari_client/features/auth/presentation/widgets/login_form.dart';
 import 'package:gestari_client/features/home/presentation/screens/home_screen.dart';
 
